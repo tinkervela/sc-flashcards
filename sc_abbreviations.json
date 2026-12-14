@@ -816,14 +816,14 @@
     "full": "Remote Authentication Dial-In User Service",
     "ja": "ネットワークアクセスの認証・認可・利用記録",
     "cat": "認証",
-    "detail": "Remote Authentication Dial-In User Service。NASと認証サーバー間で認証・認可・Accountingを行うプロトコル。企業無線LANの802.1Xなどに利用。クライアント端末が直接RADIUSとやり取りするとは限らない。"
+    "detail": "【役割】RADIUS（Remote Authentication Dial-In User Service）は認証（Authentication）・認可（Authorization）・利用記録（Accounting）を支えるAAAプロトコル。ネットワークアクセス装置（NAS、無線APやスイッチ等）がRADIUSクライアントとして認証サーバへ要求する。【通信】一般にUDP/1812で認証・認可、UDP/1813でアカウンティング。Access-Request、Access-Challenge、Access-Accept、Access-Rejectなどのメッセージがある。【802.1Xとの関係】PC↔APはEAPOL、AP↔RADIUSサーバはRADIUSにEAPを格納して中継する。認証サーバの結果に応じ接続許可、動的VLAN割当などを行える。【注意】古典的なRADIUSは通信全体を暗号化するわけではなく、保護が必要。RADIUSは802.1Xの典型的な後段認証プロトコルだが規格上必須ではない。"
   },
   {
     "abbr": "EAP",
     "full": "Extensible Authentication Protocol",
     "ja": "拡張認証プロトコル",
     "cat": "認証",
-    "detail": "Extensible Authentication Protocol。認証方式を載せる枠組みで、EAP-TLS（証明書認証）、EAP-TTLSなど多様な方式を運べる。802.1XではEAPOLとして端末と認証装置間を運ぶ。EAP自体は暗号方式ではない。"
+    "detail": "【概要】EAP（Extensible Authentication Protocol）は多様な認証方式（EAP Method）を運ぶ認証フレームワークで、EAPそのものは暗号化アルゴリズムではない。【関係】IEEE 802.1Xではサプリカント↔オーセンティケータ間でEAPOL（EAP over LAN）を使い、後段の認証サーバとの間では一般にRADIUSのEAP-Message属性でEAPを運ぶ。【代表方式】EAP-TLS＝証明書を使う相互認証、PEAPやEAP-TTLS＝TLSトンネル内で認証を行う方式。【基本メッセージ】Request、Response、Success、Failure。【試験】EAP、EAPOL、RADIUSを同じプロトコルと考えない。相手の証明書を適切に検証しない構成は偽認証サーバへ接続させられる危険がある。"
   },
   {
     "abbr": "NAS",
@@ -4302,21 +4302,21 @@
     "full": "IEEE 802.1X Port-Based Network Access Control",
     "ja": "有線・無線LANのポートベース認証",
     "cat": "ネットワークセキュリティ",
-    "detail": "端末（サプリカント）、認証装置（オーセンティケータ）、認証サーバが関与。EAPを運びRADIUS等が使われる。"
+    "detail": "【概要】IEEE 802.1X（Port-Based Network Access Control）は、有線LANスイッチや無線LANアクセスポイントの接続ポートでネットワーク利用を制御する規格。【3者】Supplicant＝認証されるPC・スマホ、Authenticator＝ポート接続を制御するスイッチ・AP、Authentication Server＝認証を処理するサーバ（典型例はRADIUS）。【通信】端末↔認証装置はEAPOL（EAP over LAN）、認証装置↔認証サーバは一般にEAPメッセージをRADIUSで運ぶ。RADIUSは通常UDP/1812（認証）、1813（Accounting）。802.1XにRADIUSが必須というわけではない。【シーケンス】EAP-Request/Identity→EAP-Response/Identity→EAP方式による認証→EAP-Success/Failure。成功時に制御ポートの通信を許可し、構成によってVLANも割り当てる。【方式】EAP-TLSはクライアント・サーバ証明書を用いた相互認証、PEAPはTLSトンネル内の認証を使う構成が多い。【セキュリティ】クライアントが認証サーバ証明書と想定サーバ名を検証しないと、偽AP・偽認証サーバによる認証情報窃取の危険がある。802.1X自体は端末のマルウェア非感染や無線データ暗号化を保証しない。WPA2/WPA3-Enterpriseは802.1X/EAPを認証に利用する。関連：EAP、EAPOL、RADIUS、EAP-TLS、PEAP、802.11。"
   },
   {
     "abbr": "EAP-TLS",
     "full": "Extensible Authentication Protocol-Transport Layer Security",
     "ja": "TLSと証明書を使うEAP認証方式",
     "cat": "ネットワークセキュリティ",
-    "detail": "クライアント・サーバ間の証明書認証を利用。端末証明書配布と正しいサーバ証明書検証が重要。"
+    "detail": "【仕組み】EAP-TLS（Extensible Authentication Protocol–Transport Layer Security）はTLSを用いるEAP認証方式。通常、認証サーバ証明書とクライアント証明書により相互認証し、秘密鍵自体はネットワークへ送らない。【構成】端末（Supplicant）と認証サーバ間のTLS認証メッセージを、スイッチ・APがEAPOL/RADIUSの間で中継する。【前提】端末証明書の安全な発行・配布・失効管理と、端末側による認証サーバ証明書・サーバ名・信頼するCAの正しい検証が必要。【比較】PEAPはTLSで保護した内部認証にパスワード方式等を使う構成がある。EAP-TLSは802.1Xの認証方式で、無線LANのデータ暗号化方式そのものではない。"
   },
   {
     "abbr": "PEAP",
     "full": "Protected Extensible Authentication Protocol",
     "ja": "TLSトンネル内で認証を行うEAP方式",
     "cat": "ネットワークセキュリティ",
-    "detail": "サーバ証明書検証が不十分だと偽AP等から認証情報を狙われる。EAP-TLSと違い内側でパスワード認証を使う構成もある。"
+    "detail": "【仕組み】PEAP（Protected Extensible Authentication Protocol）は、認証サーバと端末の間にTLSトンネルを設け、その内部でEAPによる認証を行う方式。PEAP-MSCHAPv2のようにユーザ名・パスワードを内側で使う構成が代表例。【重要な攻撃条件】端末が認証サーバ証明書・サーバ名を厳格に検証しないと、偽APや偽認証サーバとの接続を許し、認証情報を狙われる恐れがある。【対策】信頼するCAと想定サーバ名を端末に設定し証明書検証を必須化、可能ならEAP-TLS等の証明書ベース方式を検討。【比較】EAP-TLSは通常クライアント証明書で相互認証する。PEAPのTLSトンネル構築だけで通信相手の信頼性が自動保証されるわけではない。"
   },
   {
     "abbr": "PMF",
